@@ -147,11 +147,21 @@ export function EditableBOMItem({ item, onSave, onDelete, onFeedback, onReorder 
     );
   }
 
+  const level = item.level ?? 0;
+  const LEVEL_META = [
+    { label: 'L0 · Finished Product', color: 'bg-teal-100 text-teal-700 border-teal-200'     },
+    { label: 'L1 · Sub-Assembly',      color: 'bg-blue-100 text-blue-700 border-blue-200'     },
+    { label: 'L2 · Component',         color: 'bg-violet-100 text-violet-700 border-violet-200' },
+    { label: 'L3 · Raw Material',      color: 'bg-orange-100 text-orange-700 border-orange-200' },
+  ];
+  const levelMeta = LEVEL_META[Math.min(level, LEVEL_META.length - 1)];
+
   return (
-    <div className={`p-4 rounded-r-lg ${getChangeColor()} mb-2 group hover:shadow-md transition-all`}>
+    <div style={{ marginLeft: `${level * 28}px` }}
+      className={`p-4 rounded-r-lg ${getChangeColor()} mb-2 group hover:shadow-md transition-all`}>
       <div className="flex items-start justify-between">
         <div className="flex-1">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             {/* Expand/Collapse */}
             <button
               onClick={() => setIsExpanded(!isExpanded)}
@@ -165,6 +175,11 @@ export function EditableBOMItem({ item, onSave, onDelete, onFeedback, onReorder 
             </button>
 
             <span className="font-bold text-gray-900">{item.partNumber}</span>
+
+            {/* BOM Level Badge */}
+            <span className={`text-[9px] font-black px-2 py-0.5 rounded-full border uppercase tracking-widest ${levelMeta.color}`}>
+              {levelMeta.label}
+            </span>
           </div>
 
           {isExpanded && (

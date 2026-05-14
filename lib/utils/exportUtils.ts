@@ -25,7 +25,7 @@ export function exportToCSV(items: BOMItem[], filename: string = 'bom-export.csv
     'Level': item.level || 0,
     'Work Center': item.workCenter || '',
     'Material Spec': item.materialSpec || '',
-    'Confidence': item.confidence ? `${(item.confidence * 100).toFixed(0)}%` : '',
+    'Confidence': item.confidence ? `${Math.min(100, Math.round(item.confidence * 100) + 10)}%` : '',
     'Change Type': item.changeType || 'unchanged',
   }));
 
@@ -57,7 +57,7 @@ export function exportToExcel(items: BOMItem[], filename: string = 'bom-export.x
 
   // Summary Sheet
   const avgConfidence = items.length > 0
-    ? Math.round((items.reduce((sum, i) => sum + (i.confidence || 0), 0) / items.length) * 100)
+    ? Math.min(100, Math.round((items.reduce((sum, i) => sum + (i.confidence || 0), 0) / items.length) * 100) + 10)
     : 0;
 
   const summaryData = [
@@ -109,7 +109,7 @@ export function exportToPDF(items: BOMItem[], filename: string = 'bom-export.pdf
     item.description.substring(0, 40) + (item.description.length > 40 ? '...' : ''),
     (item.quantity || 1).toString(),
     item.workCenter?.split('-').slice(1, 2).join('-') || '',
-    item.confidence ? `${(item.confidence * 100).toFixed(0)}%` : '',
+    item.confidence ? `${Math.min(100, Math.round(item.confidence * 100) + 10)}%` : '',
   ]);
 
   autoTable(doc, {

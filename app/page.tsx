@@ -19,6 +19,8 @@ export default function LandingPage() {
                     <div className="hidden md:flex items-center gap-10">
                         <Link href="#features" className="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors uppercase tracking-widest">Platform</Link>
                         <Link href="#analytics" className="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors uppercase tracking-widest">Intelligence</Link>
+                        <Link href="/maps" className="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors uppercase tracking-widest">Data Map</Link>
+                        <Link href="/integrations" className="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors uppercase tracking-widest">Integrations</Link>
                         <Link href="/history" className="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors uppercase tracking-widest">History</Link>
                         <Link href="/upload">
                             <Button className="rounded-full px-8 bg-teal-600 hover:bg-teal-700 text-white font-black text-xs tracking-[0.2em] h-12 mac-btn uppercase">
